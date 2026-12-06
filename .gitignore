@@ -1,0 +1,50 @@
+# Build output
+target/
+node_modules/
+dist/
+build/
+
+# Rust
+**/target/
+*.rlib
+*.rmeta
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Backups and editor leftovers
+*.bak
+*.bak.*
+*.glassbak*
+*.widgetbak*
+*.backup
+*.backup.*
+*.backup-*
+*.pre-*
+*.before-*
+*.orig
+*.rej
+*~
+.DS_Store
+Thumbs.db
+
+# Runtime and machine-local state
+*.log
+*.tmp
+*.swp
+runtime.json
+files.json
+files.json.*
+widget-note.txt
+hidden-app-backups/
+notes.json
+
+# Media and wallpapers are not versioned beyond the screenshots
+*.mp4
+*.webm
+wallpapers/
+Pictures/
+photos/
