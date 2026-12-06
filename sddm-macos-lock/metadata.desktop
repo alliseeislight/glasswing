@@ -1,0 +1,16 @@
+[SddmGreeterTheme]
+Name=macOS Lock
+Description=macOS Tahoe-inspired lock screen theme for SDDM (Qt6/Wayland)
+Author=OpenCode
+Copyright=(c) 2026
+License=MIT
+Type=sddm-theme
+Version=1.0
+Website=
+Screenshot=
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=macos-lock
+Theme-API=2.0
+QtVersion=6
