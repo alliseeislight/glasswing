@@ -1,0 +1,42 @@
+/* macOS-style Applications launcher, in glass */
+label.lglyph { font-size: 24px; color: rgba(255,255,255,0.55); margin: 0 4px 0 6px; }
+entry.lsearch {
+  background: transparent; background-image: none; border: none; box-shadow: none;
+  font-size: 24px; color: white; min-height: 44px; padding: 0 4px;
+}
+entry.lsearch text { color: white; }
+button.lchip {
+  background-color: rgba(255,255,255,0.10); background-image: none;
+  border: 1px solid rgba(255,255,255,0.14); box-shadow: none;
+  border-radius: 999px; padding: 3px 13px; min-height: 0;
+}
+button.lchip label { font-size: 12px; color: rgba(255,255,255,0.78); }
+button.lchip:hover { background-color: rgba(255,255,255,0.18); }
+button.lchip.current { background-color: @glass_accent_mid; border-color: rgba(255,255,255,0.30); }
+button.lchip.current label { color: white; }
+button.lapp {
+  background: transparent; background-image: none; border: none; box-shadow: none;
+  border-radius: 16px; padding: 8px 4px; min-height: 0;
+}
+button.lapp:hover, button.lapp:focus { background-color: rgba(255,255,255,0.12); }
+button.lapp label { font-size: 12px; color: white; }
+separator.lsep { background-color: rgba(255,255,255,0.14); min-height: 1px; margin: 6px 8px; }
+flowbox.lgrid > flowboxchild { padding: 0; }
+entry.lsearch:focus-within, entry.lsearch:focus { outline: none; box-shadow: none; border: none; background: transparent; }
+
+/* right-click menu + app info / uninstall sheets */
+.lmenu {
+  background-color: rgba(34,34,38,0.96); border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 12px; padding: 4px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+button.lmenu-item {
+  background: transparent; background-image: none; border: none; box-shadow: none;
+  border-radius: 8px; padding: 7px 14px; min-height: 0; min-width: 160px;
+}
+button.lmenu-item label { color: white; font-size: 13px; }
+button.lmenu-item:hover { background-color: rgba(255,255,255,0.12); }
+button.lmenu-item.danger label { color: #ff7a70; }
+.lsheet { padding: 18px 22px; }
+label.ltitle { font-size: 20px; font-weight: 700; color: white; }
+button.chip.danger { background-color: rgba(255,69,58,0.38); border-color: #ff5f57; }
+button.chip.danger:disabled { opacity: 0.4; }

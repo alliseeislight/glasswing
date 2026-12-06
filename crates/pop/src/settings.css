@@ -1,0 +1,50 @@
+/* macOS System Settings look, in glass */
+.sside { padding: 2px; }
+searchentry.ssearch {
+  background-color: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 10px;
+  min-height: 30px;
+  color: white;
+  margin-bottom: 8px;
+}
+searchentry.ssearch text { color: white; }
+button.snav {
+  background: transparent; background-image: none; border: none; box-shadow: none;
+  border-radius: 10px; padding: 5px 8px; min-height: 0;
+}
+button.snav:hover { background-color: rgba(255,255,255,0.08); }
+button.snav.current { background-color: @glass_accent_mid; }
+button.snav label.plain { font-size: 13px; }
+.stile { border-radius: 7px; min-width: 26px; min-height: 26px; color: white; font-size: 15px; }
+.tile0 { background-color: #4a4a50; }
+.tile1 { background-color: #3d8bf5; }
+.tile2 { background-color: #8e8e93; }
+.tile3 { background-color: #5e5ce6; }
+.tile4 { background-color: #8e8e93; }
+.tile5 { background-color: #ff9f0a; }
+.tile6 { background-color: #0a84ff; }
+.tile7 { background-color: #636366; }
+.tile8 { background-color: #30b455; }
+.tile9 { background-color: #ff453a; }
+.tile10 { background-color: #32ade6; }
+.tile11 { background-color: #bf5af2; }
+label.stitle { font-size: 21px; font-weight: bold; color: white; margin: 2px 4px 10px 4px; }
+.sgroup {
+  background-color: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 14px;
+}
+separator.srowsep { background-color: rgba(255,255,255,0.10); min-height: 1px; margin: 0 14px; }
+.srow { padding: 10px 14px; }
+.spad { padding: 12px 14px; }
+.sgroup button.dev {
+  background: transparent; background-image: none; border: none; box-shadow: none;
+  border-radius: 0; padding: 10px 14px;
+}
+.sgroup button.dev:hover { background-color: rgba(255,255,255,0.07); }
+.sgroup button.dev:first-child { border-radius: 13px 13px 0 0; }
+.sgroup button.dev:last-child { border-radius: 0 0 13px 13px; }
+.sgroup button.dev:only-child { border-radius: 13px; }
+
+.sgroup .statgraph { background: transparent; background-image: none; border: none; box-shadow: none; }

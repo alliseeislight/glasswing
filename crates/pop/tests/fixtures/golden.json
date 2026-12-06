@@ -1,0 +1,308 @@
+{
+ "binds": [
+  [
+   "SUPER + RETURN",
+   "window.float({ action = \"toggle\" })"
+  ],
+  [
+   "SUPER + B",
+   "run: xdg-open https://github.com/alliseeislight/glasswing"
+  ],
+  [
+   "SUPER + E",
+   "run: home .. \"/.local/bin/glass-files-open\""
+  ],
+  [
+   "SUPER + W",
+   "run: home .. \"/.config/hypr/scripts/cycle_wall.sh\""
+  ],
+  [
+   "SUPER + Q",
+   "window.close()"
+  ],
+  [
+   "SUPER + SHIFT + Q",
+   "run: hyprctl activewindow | grep pid | tr -d 'pid:' | xargs kill"
+  ],
+  [
+   "SUPER + CTRL + R",
+   "run: hyprctl reload"
+  ],
+  [
+   "SUPER + F",
+   "window.fullscreen({ mode = 0 })"
+  ],
+  [
+   "SUPER + SHIFT + F",
+   "window.fullscreen({ mode = 1 })"
+  ],
+  [
+   "SUPER + T",
+   "run: kitty"
+  ],
+  [
+   "SUPER + P",
+   "window.pin()"
+  ],
+  [
+   "SUPER + left",
+   "focus({ direction = \"left\" })"
+  ],
+  [
+   "SUPER + right",
+   "focus({ direction = \"right\" })"
+  ],
+  [
+   "SUPER + up",
+   "focus({ direction = \"up\" })"
+  ],
+  [
+   "SUPER + down",
+   "focus({ direction = \"down\" })"
+  ],
+  [
+   "SUPER + SHIFT + right",
+   "layout(\"colresize +0.05\")"
+  ],
+  [
+   "SUPER + SHIFT + left",
+   "layout(\"colresize -0.05\")"
+  ],
+  [
+   "SUPER + ALT + left",
+   "layout(\"swapcol l\")"
+  ],
+  [
+   "SUPER + ALT + right",
+   "layout(\"swapcol r\")"
+  ],
+  [
+   "SUPER + CTRL + left",
+   "layout(\"move -col\")"
+  ],
+  [
+   "SUPER + CTRL + right",
+   "layout(\"move +col\")"
+  ],
+  [
+   "SUPER + CTRL + C",
+   "layout(\"center\")"
+  ],
+  [
+   "SUPER + CTRL + F",
+   "layout(\"fit active\")"
+  ],
+  [
+   "SUPER + CTRL + A",
+   "layout(\"fit all\")"
+  ],
+  [
+   "SUPER + CTRL + V",
+   "layout(\"fit visible\")"
+  ],
+  [
+   "SUPER + CTRL + E",
+   "layout(\"fit expand\")"
+  ],
+  [
+   "SUPER + bracketleft",
+   "layout(\"colresize -conf\")"
+  ],
+  [
+   "SUPER + bracketright",
+   "layout(\"colresize +conf\")"
+  ],
+  [
+   "SUPER + J",
+   "layout(\"swapcol l\")"
+  ],
+  [
+   "SUPER + K",
+   "layout(\"consume_or_expel prev\")"
+  ],
+  [
+   "SUPER + mouse:272",
+   "window.drag()"
+  ],
+  [
+   "SUPER + mouse:273",
+   "window.resize()"
+  ],
+  [
+   "SUPER + D",
+   "run: rofi -show drun -theme \" .. home .. \"/.config/rofi/glass.rasi"
+  ],
+  [
+   "SUPER + N",
+   "run: swaync-client -t -sw"
+  ],
+  [
+   "SUPER + Print",
+   "run: 'grim -g \"$(slurp)\" - | satty --filename -'"
+  ],
+  [
+   "XF86PowerOff",
+   "run: wlogout -b 3 -T 300 -B 300"
+  ],
+  [
+   "XF86ScreenSaver",
+   "run: glass-lock"
+  ],
+  [
+   "code:238",
+   "run: brightnessctl -d smc::kbd_backlight s +10"
+  ],
+  [
+   "code:237",
+   "run: brightnessctl -d smc::kbd_backlight s 10-"
+  ],
+  [
+   "SUPER + <i>",
+   "focus({ workspace = i })"
+  ],
+  [
+   "SUPER + SHIFT + <i>",
+   "window.move({ workspace = i, silent = true })"
+  ],
+  [
+   "SUPER + ALT + <i>",
+   "window.move({ workspace = i })"
+  ],
+  [
+   "SUPER + 0",
+   "focus({ workspace = 10 })"
+  ],
+  [
+   "SUPER + SHIFT + 0",
+   "window.move({ workspace = 10, silent = true })"
+  ],
+  [
+   "SUPER + ALT + 0",
+   "window.move({ workspace = 10 })"
+  ],
+  [
+   "SUPER + S",
+   "workspace.toggle_special(\"scratch\")"
+  ],
+  [
+   "SUPER + SHIFT + S",
+   "window.move({ workspace = \"special:scratch\" })"
+  ],
+  [
+   "ALT + F7",
+   "run: sh -c \"pkill -x wlogout || wlogout -p layer-shell -b 5\""
+  ],
+  [
+   "SUPER + V",
+   "run: popup .. \" clipboard\""
+  ],
+  [
+   "SUPER + SHIFT + N",
+   "run: popup .. \" notes\""
+  ],
+  [
+   "SUPER + I",
+   "run: popup .. \" settings\""
+  ],
+  [
+   "XF86AudioRaiseVolume",
+   "run: popup .. \" osd volume up\""
+  ],
+  [
+   "XF86AudioLowerVolume",
+   "run: popup .. \" osd volume down\""
+  ],
+  [
+   "XF86AudioMute",
+   "run: popup .. \" osd volume mute\""
+  ],
+  [
+   "XF86MonBrightnessUp",
+   "run: popup .. \" osd brightness up\""
+  ],
+  [
+   "XF86MonBrightnessDown",
+   "run: popup .. \" osd brightness down\""
+  ],
+  [
+   "Print",
+   "run: home .. \"/.local/bin/shot-full\""
+  ],
+  [
+   "SHIFT + Print",
+   "run: home .. \"/.local/bin/shot-region\""
+  ],
+  [
+   "SUPER + R",
+   "run: home .. \"/.local/bin/rec-toggle\""
+  ]
+ ],
+ "auto": [
+  {
+   "idx": 2,
+   "enabled": true,
+   "text": "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
+   "protected": false
+  },
+  {
+   "idx": 3,
+   "enabled": true,
+   "text": "glass-idle",
+   "protected": false
+  },
+  {
+   "idx": 4,
+   "enabled": true,
+   "text": "hyprpm reload",
+   "protected": false
+  },
+  {
+   "idx": 5,
+   "enabled": true,
+   "text": "swaync",
+   "protected": false
+  },
+  {
+   "idx": 6,
+   "enabled": true,
+   "text": "wl-paste --type text --watch cliphist store",
+   "protected": false
+  },
+  {
+   "idx": 7,
+   "enabled": true,
+   "text": "wl-paste --type image --watch cliphist store",
+   "protected": false
+  },
+  {
+   "idx": 8,
+   "enabled": true,
+   "text": "home .. \"/.config/hypr/scripts/popouts/popup.sh daemon",
+   "protected": true
+  },
+  {
+   "idx": 9,
+   "enabled": true,
+   "text": "home .. \"/.local/bin/glass-files --gapplication-service",
+   "protected": false
+  },
+  {
+   "idx": 10,
+   "enabled": true,
+   "text": "home .. \"/.local/bin/bar-start",
+   "protected": false
+  },
+  {
+   "idx": 11,
+   "enabled": true,
+   "text": "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
+   "protected": false
+  },
+  {
+   "idx": 12,
+   "enabled": true,
+   "text": "home .. \"/.config/hypr/scripts/cycle_wall.sh",
+   "protected": false
+  }
+ ]
+}
