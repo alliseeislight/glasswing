@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+pgrep -f "qs -c lockscreen-new" >/dev/null || exec qs -c lockscreen-new

@@ -1,0 +1,9 @@
+{
+  "accent_mode": "auto",
+  "accent": "#efbf9a",
+  "hypr": {
+    "decoration:blur:size": 2,
+    "decoration:blur:passes": 1
+  },
+  "settings_always_on": true
+}

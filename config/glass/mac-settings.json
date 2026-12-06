@@ -1,0 +1,51 @@
+{
+  "sound": {
+    "output": "",
+    "input": "",
+    "mute": false,
+    "mic_mute": false
+  },
+  "display": {
+    "night_light": false,
+    "night_temp": 4712
+  },
+  "power": {
+    "profile": ""
+  },
+  "appearance": {
+    "dark_mode": true,
+    "accent": "",
+    "transparency": 1.0,
+    "blur": 1.0,
+    "mode": "glass"
+  },
+  "dock": {
+    "icon_size": 49,
+    "autohide_delay": 5
+  },
+  "bar_modules": {
+    "hyprland/workspaces": true,
+    "clock": true
+  },
+  "animations": {
+    "enabled": true,
+    "blur": true,
+    "performance": false
+  },
+  "notifications": {
+    "dnd": false,
+    "position": "right"
+  },
+  "recording": {
+    "quality": "Good",
+    "fps": "30",
+    "output_dir": "~/Videos/Recordings"
+  },
+  "defaults": {
+    "browser": "",
+    "terminal": "",
+    "file_manager": "",
+    "editor": "nano"
+  },
+  "startup_disabled": []
+}

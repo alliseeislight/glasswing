@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Glass Files launcher: always use the system Python that owns PyGObject.
+exec /usr/bin/python3 "$HOME/.local/share/glasswing/glass-files/run.py" "$@"

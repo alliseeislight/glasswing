@@ -1,0 +1,104 @@
+{
+ "dock": {
+  "enabled": true,
+  "pinned": [
+   "kitty.desktop",
+   "discord.desktop",
+   "obsidian.desktop",
+   "steam.desktop",
+   "zen.desktop",
+   "com.rtosta.zapzap.desktop",
+   "spotify.desktop"
+  ],
+  "icon_size": 54,
+  "exclusive": true,
+  "position": "bottom",
+  "autohide": true,
+  "hide_delay": 5.0,
+  "engine": "rust"
+ },
+ "widgets": {
+  "enabled": true,
+  "units": "metric",
+  "photo_dir": "~/Pictures/widgets",
+  "margin_top": 8,
+  "margin_left": 8,
+  "location": "Nairobi",
+  "items": {
+   "battery": {
+    "x": 16,
+    "y": 131,
+    "col": 16,
+    "row": 4
+   },
+   "weather": {
+    "x": 1729,
+    "y": 402,
+    "col": 15,
+    "row": 0
+   },
+   "calendar": {
+    "x": 1670,
+    "y": 0,
+    "enabled": true
+   },
+   "reminders": {
+    "x": 14,
+    "y": 8,
+    "col": 0,
+    "row": 4
+   },
+   "quote": {
+    "x": 799,
+    "y": 32,
+    "col": 0,
+    "row": 7
+   },
+   "sysmon": {
+    "x": 35,
+    "y": 349,
+    "col": 0,
+    "row": 6
+   },
+   "clock": {
+    "x": 1671,
+    "y": 202,
+    "col": 0,
+    "row": 0
+   },
+   "digital": {
+    "col": 16,
+    "row": 3
+   },
+   "music": {
+    "col": 15,
+    "row": 2
+   },
+   "picture": {
+    "col": 17,
+    "row": 3
+   }
+  },
+  "music_players": [
+   "spotify",
+   "mpd",
+   "vinyl"
+  ],
+  "pictures": {
+   "dir": "~/Pictures/Widgets",
+   "selected": [
+    "1054194225287860400.jpg",
+    "1082834304191411816.jpg",
+    "1152640098404872007.jpg",
+    "Acrylic Painting.jpg",
+    "\u2736\u22c6_\u02da.jpg"
+   ]
+  }
+ },
+ "bar": {
+  "enabled": true
+ },
+ "launcher": {
+  "background": "glass"
+ }
+}

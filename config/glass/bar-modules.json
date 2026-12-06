@@ -1,0 +1,21 @@
+{
+  "snapshot": {
+    "modules-left": [
+      "hyprland/workspaces"
+    ],
+    "modules-center": [
+      "clock"
+    ],
+    "modules-right": [
+      "custom/dynamic_pill",
+      "network",
+      "pulseaudio",
+      "bluetooth",
+      "battery",
+      "temperature"
+    ]
+  },
+  "hidden": [
+    "custom/dynamic_pill"
+  ]
+}

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Launch Glass Notepad from the installed copy.
+exec /usr/bin/python3 "$HOME/.local/share/glasswing/notepad/glass_notepad.py" "$@"

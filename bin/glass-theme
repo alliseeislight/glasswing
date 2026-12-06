@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# usage: glass-theme dark|light|clear
+t="$1"; f="$HOME/.config/glass/themes/$t.css"
+[ -f "$f" ] || { echo "usage: glass-theme dark|light|clear"; exit 1; }
+cp "$f" "$HOME/.config/glass/liquid-glass.css"
+echo "$t" > "$HOME/.config/glass/theme"
+
+restart() {
+  n="$1"; bin="$HOME/.local/bin/$2"
+  a=$(pgrep -a -x "$n" | head -1 | cut -d' ' -f2-)
+  pkill -x "$n" || true
+  sleep 0.4
+  if [ -n "$a" ]; then setsid -f $a >/dev/null 2>&1; else setsid -f "$bin" >/dev/null 2>&1; fi
+}
+
+restart glasswing-dock glasswing-dock
+restart glass-widgets glass-widgets
+restart glasswing-pop glasswing-pop
+restart lucent lucent
+echo "theme: $t"
