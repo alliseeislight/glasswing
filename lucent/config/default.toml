@@ -1,0 +1,75 @@
+# Lucent — frosted-glass command palette
+# This file is created at ~/.config/lucent/config.toml on first run.
+
+[general]
+# Command used to run terminal programs. `{}` is replaced with the command.
+# Leave empty to auto-detect (foot, kitty, ghostty, alacritty, wezterm, xterm).
+terminal = ""
+max_results = 7
+debounce_ms = 45
+show_web_fallback = true
+hide_on_focus_loss = true
+
+[appearance]
+# Subtle cool tone sampled from the current wallpaper theme.
+accent = "#9AC4D4"
+opacity = 0.62          # 0.0 = fully transparent, 1.0 = opaque
+corner_radius = 22      # px
+width = 800             # px, visual card width (matches macOS Spotlight)
+top_offset_ratio = 0.36 # fraction of monitor height
+
+[search]
+# Paths that the live file search walks. Keep this focused for best performance.
+roots = ["~", "/etc"]
+exclude_dirs = [".git", "node_modules", "target", ".cache", ".local/share/Trash", "venv", ".venv", "__pycache__"]
+max_depth = 7
+max_files = 20000
+include_hidden = false
+
+[providers]
+apps = true
+commands = true
+files = true
+history = true
+clipboard = true
+calculator = true
+snippets = true
+actions = true
+web = true
+
+[web]
+# {q} is replaced with the URL-encoded query.
+engine_url = "https://duckduckgo.com/?q={q}"
+# Override the default browser, e.g. "firefox --new-window {url}". Empty = xdg-open.
+browser = ""
+
+[snippets]
+# name = "text to copy when selected"
+"shrug" = "¯\\_(ツ)_/¯"
+"mail" = "you@example.com"
+
+[[actions]]
+name = "Lock screen"
+glyph = "🔒"
+command = "loginctl lock-session"
+
+[[actions]]
+name = "Suspend"
+glyph = "🌙"
+command = "systemctl suspend"
+
+[[actions]]
+name = "Screenshot to Pictures"
+glyph = "📷"
+command = "grim ~/Pictures/lucent-screenshot-$(date +%s).png"
+
+[[actions]]
+name = "Reload Hyprland"
+glyph = "🌀"
+command = "hyprctl reload"
+
+[[actions]]
+name = "Reboot"
+glyph = "♻️"
+command = "systemctl reboot"
+dangerous = true
