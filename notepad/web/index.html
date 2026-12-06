@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Notepad</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="notepad-container" id="notepad">
+        <div class="glass-card">
+            <!-- Header / Tab Bar -->
+            <div class="header">
+                <div class="tabs" id="tabs" role="tablist">
+                    <!-- Tabs inserted here -->
+                </div>
+                <button class="btn-icon new-tab-btn" id="newTab" aria-label="New note" title="New note (Ctrl+N)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </button>
+                <div class="window-controls">
+                    <button class="btn-icon minimize-btn" id="minimize" aria-label="Minimize">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
+                    <button class="btn-icon close-btn" id="closeBtn" aria-label="Close">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Editor Area -->
+            <div class="editor-wrapper">
+                <textarea
+                    class="editor"
+                    id="editor"
+                    placeholder="Start typing... (Ctrl+S to save, Ctrl+N new note)"
+                    spellcheck="true"
+                    data-note-id=""
+                ></textarea>
+            </div>
+
+            <!-- Footer / Status Bar -->
+            <div class="footer">
+                <div class="status-left">
+                    <span class="note-info" id="noteInfo">Note 1</span>
+                    <span class="char-count" id="charCount">0 chars</span>
+                </div>
+                <div class="status-right">
+                    <span class="save-status" id="saveStatus">Saved</span>
+                    <span class="shortcut-hint">Ctrl+S save • Ctrl+N new • Ctrl+W close</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden: minimized state indicator -->
+        <div class="minimized-indicator" id="minimizedIndicator" hidden>
+            <span>Glass Notepad</span>
+            <button id="restoreBtn" aria-label="Restore">□</button>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
