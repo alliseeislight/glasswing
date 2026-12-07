@@ -161,35 +161,167 @@ fn calendar_card() -> GBox {
     b
 }
 
-/// one reminder per line in ~/.config/glass/reminders.txt
+/// to-do list in ~/.config/glass/reminders.txt, one per line: "[ ] text" or "[x] text"
+fn rem_path() -> std::path::PathBuf {
+    home().join(".config/glass/reminders.txt")
+}
+
+fn rem_load() -> Vec<(bool, String)> {
+    fs::read_to_string(rem_path())
+        .unwrap_or_default()
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty())
+        .map(|l| {
+            if let Some(t) = l.strip_prefix("[x] ") {
+                (true, t.to_string())
+            } else if let Some(t) = l.strip_prefix("[ ] ") {
+                (false, t.to_string())
+            } else {
+                (false, l.to_string())
+            }
+        })
+        .collect()
+}
+
+fn rem_save(items: &[(bool, String)]) {
+    let s: String = items
+        .iter()
+        .map(|(d, t)| format!("{} {}\n", if *d { "[x]" } else { "[ ]" }, t))
+        .collect();
+    let _ = fs::write(rem_path(), s);
+}
+
 fn reminders_card() -> GBox {
     let b = card("wcard");
-    let top = GBox::new(Orientation::Horizontal, 0);
+    let top = GBox::new(Orientation::Horizontal, 4);
     let count = text("0", "wcount");
     let sp = GBox::new(Orientation::Horizontal, 0);
     sp.set_hexpand(true);
     top.append(&text("Today", "whead"));
     top.append(&sp);
+    let clear_btn = gtk4::Button::with_label("Clear");
+    clear_btn.add_css_class("wtodo-btn");
+    let add_btn = gtk4::Button::with_label("+");
+    add_btn.add_css_class("wtodo-btn");
+    top.append(&clear_btn);
+    top.append(&add_btn);
     top.append(&count);
-    let list = GBox::new(Orientation::Vertical, 4);
+
+    let entry = gtk4::Entry::new();
+    entry.set_placeholder_text(Some("New task, then Enter"));
+    entry.add_css_class("wtodo-entry");
+    entry.set_visible(false);
+
+    let list = GBox::new(Orientation::Vertical, 2);
+    let sc = gtk4::ScrolledWindow::new();
+    sc.set_policy(gtk4::PolicyType::Never, gtk4::PolicyType::Automatic);
+    sc.set_vexpand(true);
+    sc.set_child(Some(&list));
+
     b.append(&top);
-    b.append(&list);
-    every(10, move || {
-        while let Some(c) = list.first_child() {
-            list.remove(&c);
+    b.append(&entry);
+    b.append(&sc);
+
+    // re-render through an idle callback so a click handler never rebuilds its own button
+    let render: Rc<RefCell<Option<Rc<dyn Fn()>>>> = Rc::new(RefCell::new(None));
+    let rr = render.clone();
+    let again = move || {
+        let r = rr.clone();
+        glib::idle_add_local_once(move || {
+            let f = r.borrow().clone();
+            if let Some(f) = f {
+                f();
+            }
+        });
+    };
+
+    let (list2, count2, again2) = (list.clone(), count.clone(), again.clone());
+    let f: Rc<dyn Fn()> = Rc::new(move || {
+        while let Some(c) = list2.first_child() {
+            list2.remove(&c);
         }
-        let txt = fs::read_to_string(home().join(".config/glass/reminders.txt")).unwrap_or_default();
-        let items: Vec<&str> = txt.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
-        count.set_text(&items.len().to_string());
-        for line in items.iter().take(4) {
-            let l = text(&format!("○  {line}"), "wsmall");
-            l.set_ellipsize(pango::EllipsizeMode::End);
-            list.append(&l);
-        }
+        let items = rem_load();
+        count2.set_text(&items.iter().filter(|(d, _)| !*d).count().to_string());
         if items.is_empty() {
-            list.append(&text("Nothing to do", "wsmall"));
+            list2.append(&text("Nothing to do", "wsmall"));
+        }
+        for (i, (done, label_text)) in items.iter().enumerate() {
+            let row = GBox::new(Orientation::Horizontal, 6);
+            let chk = gtk4::CheckButton::new();
+            chk.add_css_class("wtodo-check");
+            chk.set_active(*done);
+            let l = text(label_text, "wsmall");
+            l.set_hexpand(true);
+            l.set_xalign(0.0);
+            l.set_ellipsize(pango::EllipsizeMode::End);
+            if *done {
+                l.add_css_class("wtodo-done");
+            }
+            let del = gtk4::Button::with_label("×");
+            del.add_css_class("wtodo-del");
+            {
+                let again = again2.clone();
+                chk.connect_toggled(move |c| {
+                    let mut it = rem_load();
+                    if let Some(e) = it.get_mut(i) {
+                        e.0 = c.is_active();
+                    }
+                    rem_save(&it);
+                    again();
+                });
+            }
+            {
+                let again = again2.clone();
+                del.connect_clicked(move |_| {
+                    let mut it = rem_load();
+                    if i < it.len() {
+                        it.remove(i);
+                    }
+                    rem_save(&it);
+                    again();
+                });
+            }
+            row.append(&chk);
+            row.append(&l);
+            row.append(&del);
+            list2.append(&row);
         }
     });
+    *render.borrow_mut() = Some(f.clone());
+    f();
+
+    {
+        let e = entry.clone();
+        add_btn.connect_clicked(move |_| {
+            let show = !gtk4::prelude::WidgetExt::is_visible(&e);
+            e.set_visible(show);
+            if show {
+                e.grab_focus();
+            }
+        });
+    }
+    {
+        let again = again.clone();
+        entry.connect_activate(move |e| {
+            let t = e.text().trim().to_string();
+            if !t.is_empty() {
+                let mut it = rem_load();
+                it.push((false, t));
+                rem_save(&it);
+                e.set_text("");
+                again();
+            }
+        });
+    }
+    {
+        let again = again.clone();
+        clear_btn.connect_clicked(move |_| {
+            rem_save(&[]);
+            again();
+        });
+    }
+    every(30, move || f());
     b
 }
 
@@ -860,27 +992,36 @@ fn wire_drag(ctx: &Rc<Ctx>) {
     let drag = GestureDrag::new();
     drag.set_button(gdk::BUTTON_PRIMARY);
     let active: Rc<Cell<Option<(usize, f64, f64)>>> = Rc::default();
+    let raised: Rc<Cell<bool>> = Rc::default();
     {
-        let (ctx, active) = (ctx.clone(), active.clone());
+        let (ctx, active, raised) = (ctx.clone(), active.clone(), raised.clone());
         drag.connect_drag_begin(move |_, x, y| {
             if let Some(i) = ctx.hit(x, y) {
                 let t = &ctx.tiles[i];
                 let (px, py) = ctx.px(t.cell.get());
-                // raise the tile above the others
-                ctx.fixed.remove(&t.w);
-                ctx.fixed.put(&t.w, px, py);
-                t.w.add_css_class("drag");
-                ctx.ghost.set_size_request(span(t.cw), span(t.ch));
-                ctx.fixed.move_(&ctx.ghost, px, py);
-                ctx.ghost.set_visible(true);
+                raised.set(false);
                 active.set(Some((i, px, py)));
             }
         });
     }
     {
-        let (ctx, active) = (ctx.clone(), active.clone());
+        let (ctx, active, raised) = (ctx.clone(), active.clone(), raised.clone());
         drag.connect_drag_update(move |_, dx, dy| {
             if let Some((i, px, py)) = active.get() {
+                if !raised.get() {
+                    if dx * dx + dy * dy < 36.0 {
+                        return;
+                    }
+                    raised.set(true);
+                    let t = &ctx.tiles[i];
+                    // raise the tile above the others
+                    ctx.fixed.remove(&t.w);
+                    ctx.fixed.put(&t.w, px, py);
+                    t.w.add_css_class("drag");
+                    ctx.ghost.set_size_request(span(t.cw), span(t.ch));
+                    ctx.fixed.move_(&ctx.ghost, px, py);
+                    ctx.ghost.set_visible(true);
+                }
                 let (x, y) = ((px + dx).max(0.0), (py + dy).max(0.0));
                 ctx.fixed.move_(&ctx.tiles[i].w, x, y);
                 let c = ctx.snap(i, x, y);
@@ -890,9 +1031,12 @@ fn wire_drag(ctx: &Rc<Ctx>) {
         });
     }
     {
-        let (ctx, active) = (ctx.clone(), active.clone());
+        let (ctx, active, raised) = (ctx.clone(), active.clone(), raised.clone());
         drag.connect_drag_end(move |_, dx, dy| {
             if let Some((i, px, py)) = active.take() {
+                if !raised.replace(false) {
+                    return;
+                }
                 let t = &ctx.tiles[i];
                 let c = ctx.snap(i, (px + dx).max(0.0), (py + dy).max(0.0));
                 t.cell.set(c);
@@ -906,6 +1050,106 @@ fn wire_drag(ctx: &Rc<Ctx>) {
         });
     }
     ctx.fixed.add_controller(drag);
+}
+
+/// after the layer window is mapped again, make the visible tiles clickable
+fn restore_region(win: &ApplicationWindow, fixed: &Fixed) {
+    if let Some(surface) = win.surface() {
+        let reg = Region::create();
+        let mut c = fixed.first_child();
+        while let Some(w) = c {
+            if gtk4::prelude::WidgetExt::is_visible(&w) {
+                if let Some(b) = w.compute_bounds(fixed) {
+                    let _ = reg.union_rectangle(&RectangleInt::new(b.x() as i32, b.y() as i32, b.width() as i32, b.height() as i32));
+                }
+            }
+            c = w.next_sibling();
+        }
+        surface.set_input_region(&reg);
+    }
+}
+
+/// true when the active workspace has at least one non-floating (tiled/fullscreen) window
+fn tiled_open() -> bool {
+    let run = |a: &[&str]| {
+        Command::new("hyprctl")
+            .args(a)
+            .output()
+            .ok()
+            .and_then(|o| serde_json::from_slice::<Value>(&o.stdout).ok())
+    };
+    let id = run(&["-j", "activeworkspace"]).and_then(|v| v["id"].as_i64()).unwrap_or(-1);
+    run(&["-j", "clients"])
+        .and_then(|v| {
+            v.as_array().map(|a| {
+                a.iter().any(|c| {
+                    c["workspace"]["id"].as_i64() == Some(id)
+                        && c["mapped"].as_bool().unwrap_or(true)
+                        && !c["hidden"].as_bool().unwrap_or(false)
+                        && !c["floating"].as_bool().unwrap_or(false)
+                })
+            })
+        })
+        .unwrap_or(false)
+}
+
+fn autohide_log(msg: &str) {
+    use std::io::Write;
+    if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open("/tmp/glass-autohide.log") {
+        let _ = writeln!(f, "{msg}");
+    }
+}
+
+/// two background threads report "hide" (true) / "show" (false): a poller (safety net) and an event listener (instant)
+fn autohide_watch(tx: std::sync::mpsc::Sender<bool>) {
+    use std::io::{BufRead, BufReader};
+    use std::os::unix::net::UnixStream;
+
+    let txp = tx.clone();
+    std::thread::spawn(move || {
+        let mut last: Option<bool> = None;
+        loop {
+            let v = tiled_open();
+            if last != Some(v) {
+                last = Some(v);
+                autohide_log(&format!("poll -> hide={v}"));
+                if txp.send(v).is_err() {
+                    return;
+                }
+            }
+            std::thread::sleep(Duration::from_millis(500));
+        }
+    });
+
+    loop {
+        if let (Ok(rt), Ok(sig)) = (std::env::var("XDG_RUNTIME_DIR"), std::env::var("HYPRLAND_INSTANCE_SIGNATURE")) {
+            match UnixStream::connect(format!("{rt}/hypr/{sig}/.socket2.sock")) {
+                Ok(s) => {
+                    autohide_log("event socket connected");
+                    for line in BufReader::new(s).lines().map_while(Result::ok) {
+                        let ev = line.split(">>").next().unwrap_or("");
+                        if matches!(
+                            ev,
+                            "openwindow" | "closewindow" | "movewindow" | "movewindowv2" | "workspace" | "workspacev2"
+                                | "changefloatingmode" | "fullscreen" | "activewindow" | "activewindowv2"
+                                | "focusedmon" | "moveworkspace"
+                        ) {
+                            let v = tiled_open();
+                            autohide_log(&format!("event {ev} -> hide={v}"));
+                            if tx.send(v).is_err() {
+                                return;
+                            }
+                        }
+                    }
+                    autohide_log("event socket closed");
+                }
+                Err(e) => autohide_log(&format!("event socket error: {e}")),
+            }
+        } else {
+            autohide_log("no HYPRLAND_INSTANCE_SIGNATURE");
+        }
+        std::thread::sleep(Duration::from_secs(2));
+    }
 }
 
 pub fn build(app: &Application) {
@@ -941,9 +1185,40 @@ pub fn build(app: &Application) {
     for e in [Edge::Top, Edge::Bottom, Edge::Left, Edge::Right] {
         win.set_anchor(e, true);
     }
-    win.set_keyboard_mode(KeyboardMode::None);
+    win.set_keyboard_mode(KeyboardMode::OnDemand);
     let fixed = Fixed::new();
     win.set_child(Some(&fixed));
+    // autohide v4: the whole widget window is unmapped while a non-floating window is open (widgets.autohide=false in shell.json turns it off)
+    if cfg["widgets"]["autohide"].as_bool().unwrap_or(true) {
+        std::mem::forget(app.hold());
+        let (tx, rx) = std::sync::mpsc::channel::<bool>();
+        std::thread::spawn(move || autohide_watch(tx));
+        let (w2, f2) = (win.clone(), fixed.clone());
+        let hide = Rc::new(Cell::new(false));
+        let shown = Rc::new(Cell::new(true));
+        glib::timeout_add_local(Duration::from_millis(120), move || {
+            while let Ok(v) = rx.try_recv() {
+                hide.set(v);
+            }
+            let want = !hide.get();
+            if shown.get() != want {
+                // don't hide before the window has been shown the first time
+                if !want && !gtk4::prelude::WidgetExt::is_mapped(&w2) {
+                    return glib::ControlFlow::Continue;
+                }
+                shown.set(want);
+                autohide_log(&format!("apply visible={want}"));
+                if want {
+                    w2.set_visible(true);
+                    let (w3, f3) = (w2.clone(), f2.clone());
+                    glib::timeout_add_local_once(Duration::from_millis(250), move || restore_region(&w3, &f3));
+                } else {
+                    w2.set_visible(false);
+                }
+            }
+            glib::ControlFlow::Continue
+        });
+    }
 
     let ghost = GBox::new(Orientation::Vertical, 0);
     ghost.add_css_class("wghost");
